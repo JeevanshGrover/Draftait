@@ -1,0 +1,35 @@
+{
+    "manifest_version": 3,
+    "name": "draftait",
+    "version": "1.0",
+    "description": "Automate recruiter emails from JD",
+
+    "permissions": [
+        "activeTab",
+        "storage",
+        "scripting",
+        "tabs"
+    ],
+
+    "host_permissions": [
+        "https://mail.google.com/*"
+    ],
+
+    "background": {
+        "service_worker": "background.js"
+    },
+
+    "action": {
+        "default_popup": "popup/popup.html"
+    },
+
+    "content_scripts": [
+        {
+            "matches": ["<all_urls>"],
+            "js": ["content.js"],
+            "run_at": "document_idle"
+        }
+    ],
+
+    "options_page": "settings/settings.html"
+}
